@@ -2,6 +2,9 @@
 // importing the variable where we need 'em
 // we need to import all of our modules to the top of our file
 import {cart} from '../data/cart.js'
+import { products } from '../data/products.js';
+
+
 
 
 // we've many products so better to create an array
