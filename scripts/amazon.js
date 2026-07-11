@@ -125,7 +125,18 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
 
 
         }
-         console.log(cart);
+        // calc the quantity
+        let cartQuantity=0;
+
+        cart.forEach((item)=>{
+            cartQuantity+=item.quantity;
+
+        })
+        // putting the quantity on the page
+        document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
+       
+
+       
        
        
         
@@ -133,6 +144,13 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
 
 
 })
+
+
+// now ,making the cart quantity at the top-right interactive
+
+// step1 calc the quantity (loop throught the cart and add the quantities)
+// step2 put the quantity on the page
+
 
 
 
