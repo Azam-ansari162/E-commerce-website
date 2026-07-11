@@ -1,3 +1,9 @@
+// this takes out cart.js
+// importing the variable where we need 'em
+// we need to import all of our modules to the top of our file
+import {cart} from '../data/cart.js'
+
+
 // we've many products so better to create an array
 // saving the data
 
@@ -19,7 +25,7 @@ products.forEach((product)=>{
                 </div>
 
                 <div class="product-name limit-text-to-2-lines">
-                   ${product.name}}
+                   ${product.name}
                 </div>
 
                 <div class="product-rating-container">
@@ -51,9 +57,10 @@ products.forEach((product)=>{
 
                 <div class="product-spacer"></div>
 
-                <div class="added-to-cart">
+                <div class="added-to-cart js-added-to-cart-${product.id}">
                     <img src="images/icons/checkmark.png">
                     Added
+                    
                 </div>
 
 
@@ -88,6 +95,10 @@ document.querySelector('.js-products-grid').innerHTML=productsHTML;
 
 
 // each product in an array contains product and quantity
+
+// using a var to keep track of product's timer message 'Added'
+
+const addedMessageTimeoutIds={};
 document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
     button.addEventListener('click',()=>{
 
@@ -100,7 +111,16 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
         // dataset property gives all the data attributes attached to the elem
         const productId=button.dataset.productId;
 
+       
+
         // to check if prod is in the cart or not
+
+
+
+        // now ,making the cart quantity at the top-right interactive
+
+        // step1 calc the quantity (loop throught the cart and add the quantities)
+        // step2 put the quantity on the page
         let matchingItem;
         cart.forEach((item)=>{
             if(productId===item.productId){
@@ -125,6 +145,33 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
 
 
         }
+
+
+         // adding the 'Added' message when clicking add to cart fro 2 sec
+
+        //  there will be a problem when we click "Add to cart" rapidly under 2 sec it would not cancel the previous Timer
+        // to correct that use a var TimeoutIds
+        const addedMessage=document.querySelector(`.js-added-to-cart-${productId}`);
+        addedMessage.classList.add('is-visible');
+
+        if(addedMessageTimeoutIds[productId]){
+
+            // clear the timer for this product
+            clearTimeout(addedMessageTimeoutIds[productId]);
+        }
+
+        // setTimout returns an ID
+        
+       const timeoutId=setTimeout(()=>{
+        addedMessage.classList.remove('is-visible');
+
+       },2000)
+
+       addedMessageTimeoutIds[productId]=timeoutId;
+
+
+
+        
         // calc the quantity
         let cartQuantity=0;
 
@@ -146,10 +193,6 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
 })
 
 
-// now ,making the cart quantity at the top-right interactive
-
-// step1 calc the quantity (loop throught the cart and add the quantities)
-// step2 put the quantity on the page
 
 
 
