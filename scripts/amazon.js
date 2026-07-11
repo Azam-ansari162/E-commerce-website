@@ -1,8 +1,9 @@
 // this takes out cart.js
 // importing the variable where we need 'em
 // we need to import all of our modules to the top of our file
-import {cart} from '../data/cart.js'
+import {cart,addToCart} from '../data/cart.js'
 import { products } from '../data/products.js';
+
 
 
 
@@ -101,56 +102,32 @@ document.querySelector('.js-products-grid').innerHTML=productsHTML;
 
 // using a var to keep track of product's timer message 'Added'
 
-const addedMessageTimeoutIds={};
-document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
-    button.addEventListener('click',()=>{
 
-        // it's not good to identify prod on the basis of name so give them an unique id
+// function for add to cart
 
-        
-        
-        
-        // adding data attribute to know which prod to add in the cart
-        // dataset property gives all the data attributes attached to the elem
-        const productId=button.dataset.productId;
-
-       
-
-        // to check if prod is in the cart or not
-
-
-
-        // now ,making the cart quantity at the top-right interactive
+function updateCartQuantity(){
+     // now ,making the cart quantity at the top-right interactive
 
         // step1 calc the quantity (loop throught the cart and add the quantities)
+        
+    // calc the quantity
+        let cartQuantity=0;
+
+        cart.forEach((cartItem)=>{
+            cartQuantity+=cartItem.quantity;
+
+        })
+
         // step2 put the quantity on the page
-        let matchingItem;
-        cart.forEach((item)=>{
-            if(productId===item.productId){
-
-                // means product is already in the cart
-                matchingItem=item;
+        document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
 
 
-            }
+}
+let addedMessageTimeoutIds={};
 
-
-        })
-        if(matchingItem){
-            matchingItem.quantity+=1;
-        }
-        else{
-            // if product is not in the cart
-             cart.push({
-            productId:productId,
-            quantity:1
-        })
-
-
-        }
-
-
-         // adding the 'Added' message when clicking add to cart fro 2 sec
+function displayAddedMessage(productId){
+        
+        // adding the 'Added' message when clicking add to cart fro 2 sec
 
         //  there will be a problem when we click "Add to cart" rapidly under 2 sec it would not cancel the previous Timer
         // to correct that use a var TimeoutIds
@@ -171,19 +148,37 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
        },2000)
 
        addedMessageTimeoutIds[productId]=timeoutId;
+}
+document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
+    button.addEventListener('click',()=>{
 
-
+        // it's not good to identify prod on the basis of name so give them an unique id
 
         
-        // calc the quantity
-        let cartQuantity=0;
+        
+        
+        // adding data attribute to know which prod to add in the cart
+        // dataset property gives all the data attributes attached to the elem
+        const productId=button.dataset.productId;
 
-        cart.forEach((item)=>{
-            cartQuantity+=item.quantity;
+       
 
-        })
+        
+
+
+
+       
+        addToCart(productId);
+        
+
+        // displaying Added message when clicking Add to cart for 2 sec
+        displayAddedMessage(productId);
+
+       updateCartQuantity();
+
+        
+        
         // putting the quantity on the page
-        document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
        
 
        
