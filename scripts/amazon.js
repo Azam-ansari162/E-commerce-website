@@ -4,10 +4,10 @@
 
 // the variable 'products' is coming from "data/products.js"
 
-// use the saved data generate the html
+// use the saved data to generate the html
 
 // for combining all the string together create a var
-// the benefit for generating the html is when don't have to copy paste html again when we add a new prod
+// the benefit for generating the html is we don't have to copy paste html again when we add a new prod
 
 let productsHTML='';
 products.forEach((product)=>{
@@ -56,7 +56,11 @@ products.forEach((product)=>{
                     Added
                 </div>
 
-                <button class="add-to-cart-button button-primary">
+
+                
+
+                <button class="add-to-cart-button button-primary js-add-to-cart"
+                data-product-id="${product.id}">
                     Add to Cart
                 </button>
                 </div>
@@ -72,6 +76,67 @@ console.log(productsHTML)
 // selecting the grid which contains all the products
 // this would display all our html on the page
 document.querySelector('.js-products-grid').innerHTML=productsHTML;
+
+
+// making it interactive
+
+
+
+// now we need to figure out how to add these products to the cart
+
+// a cart is basically a list. we could use an array
+
+
+// each product in an array contains product and quantity
+document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
+    button.addEventListener('click',()=>{
+
+        // it's not good to identify prod on the basis of name so give them an unique id
+
+        
+        
+        
+        // adding data attribute to know which prod to add in the cart
+        // dataset property gives all the data attributes attached to the elem
+        const productId=button.dataset.productId;
+
+        // to check if prod is in the cart or not
+        let matchingItem;
+        cart.forEach((item)=>{
+            if(productId===item.productId){
+
+                // means product is already in the cart
+                matchingItem=item;
+
+
+            }
+
+
+        })
+        if(matchingItem){
+            matchingItem.quantity+=1;
+        }
+        else{
+            // if product is not in the cart
+             cart.push({
+            productId:productId,
+            quantity:1
+        })
+
+
+        }
+         console.log(cart);
+       
+       
+        
+    })
+
+
+})
+
+
+
+
 
 
 
