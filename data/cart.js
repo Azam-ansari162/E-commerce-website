@@ -3,7 +3,7 @@
 
 
 // now this var can be accessed outside of cart.js
-export const cart=[{
+export let cart=[{
     id:"e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     quantity:2
 
@@ -42,4 +42,24 @@ export function addToCart(productId){
 
 
         }
+}
+
+// deleting the product
+
+// create a new array
+// loop throught the cart
+// Add each product to the new array, except for this productId
+
+// adding all the products except the one which we want to delete
+export function removeFromCart(productId){
+    const newCart=[];
+    cart.forEach((cartItem)=>{
+        if(cartItem.id!==productId){
+            newCart.push(cartItem);
+        }
+
+    })
+    cart=newCart;
+    
+
 }
