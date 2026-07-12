@@ -119,6 +119,7 @@ function updateCartQuantity(){
         })
 
         // step2 put the quantity on the page
+        // putting the quantity on the page
         document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
 
 
@@ -174,11 +175,11 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
         // displaying Added message when clicking Add to cart for 2 sec
         displayAddedMessage(productId);
 
-       updateCartQuantity();
+        updateCartQuantity();
 
         
         
-        // putting the quantity on the page
+        
        
 
        
