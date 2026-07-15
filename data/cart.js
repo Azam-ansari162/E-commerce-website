@@ -3,18 +3,48 @@
 
 
 // now this var can be accessed outside of cart.js
-export let cart=[{
-    id:"e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+
+// now we need to figure out how to add these products to the cart
+
+// a cart is basically a list. we could use an array
+
+
+// each product in an array contains product and quantity
+
+
+// we need to get the cart from local storage instead of using a default value
+export let cart=JSON.parse(localStorage.getItem('cart'));
+
+
+if(!cart){cart=[{
+    productId:"e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     quantity:2
 
 },
 {
-    id:"15b6fc6f-327a-4ec4-896f-486349e85a3d",
+    productId:"15b6fc6f-327a-4ec4-896f-486349e85a3d",
     quantity:1
 
 }];
 
+}
+
+
+
+
+
+
+
+
+
+// local storage
+// whenever we update the cart we need to save it to local storage
+function saveToStorage(){
+    localStorage.setItem('cart',JSON.stringify(cart));
+}
+
 // we're moving related functions together
+// function for add to cart
 
 export function addToCart(productId){
     // to check if prod is in the cart or not
@@ -42,6 +72,12 @@ export function addToCart(productId){
 
 
         }
+       
+        // after adding to cart
+        // update the cart or save it to storage
+        saveToStorage();
+
+        
 }
 
 // deleting the product
@@ -54,12 +90,18 @@ export function addToCart(productId){
 export function removeFromCart(productId){
     const newCart=[];
     cart.forEach((cartItem)=>{
-        if(cartItem.id!==productId){
+        if(cartItem.productId!==productId){
             newCart.push(cartItem);
         }
 
     })
     cart=newCart;
+
+    // when we remove an item from cart. save it to local storage
+
+    saveToStorage();
+
+    
     
 
 }

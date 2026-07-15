@@ -11,7 +11,7 @@ import { formatCurrency } from './utils/money.js';
 
 let cartSummaryHTML='';
 cart.forEach((cartItem)=>{
-    const productId=cartItem.id;
+    const productId=cartItem.productId;
 
     // creating var to save the results
     let matchingProduct;
@@ -102,10 +102,12 @@ cart.forEach((cartItem)=>{
           </div>
 
           `;
+          
 
 });
-
 document.querySelector('.js-order-summary').innerHTML=cartSummaryHTML;
+
+
 
 // when we click delete we want to delete the item
 

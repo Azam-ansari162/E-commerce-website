@@ -80,7 +80,7 @@ products.forEach((product)=>{
    
 })
 /* now we have combined all the html of all the prod */
-console.log(productsHTML)
+
 
 
 
@@ -94,17 +94,13 @@ document.querySelector('.js-products-grid').innerHTML=productsHTML;
 
 
 
-// now we need to figure out how to add these products to the cart
-
-// a cart is basically a list. we could use an array
 
 
-// each product in an array contains product and quantity
-
-// using a var to keep track of product's timer message 'Added'
 
 
-// function for add to cart
+
+
+
 
 function updateCartQuantity(){
      // now ,making the cart quantity at the top-right interactive
@@ -125,6 +121,7 @@ function updateCartQuantity(){
 
 
 }
+// using a var to keep track of product's timer message 'Added'
 let addedMessageTimeoutIds={};
 
 function displayAddedMessage(productId){
