@@ -7,6 +7,20 @@ import {cart,removeFromCart} from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
+function updateCartQuantity() {
+    let cartQuantity = 0;
+
+    cart.forEach((cartItem) => {
+        cartQuantity += cartItem.quantity;
+    });
+
+    const cartQuantityElement = document.querySelector('.js-cart-quantity-link');
+
+    if (cartQuantityElement) {
+        cartQuantityElement.innerHTML = `${cartQuantity} items`;
+    }
+}
+
 // to store result
 
 let cartSummaryHTML='';
@@ -107,7 +121,7 @@ cart.forEach((cartItem)=>{
 });
 document.querySelector('.js-order-summary').innerHTML=cartSummaryHTML;
 
-
+updateCartQuantity();
 
 // when we click delete we want to delete the item
 
@@ -119,6 +133,7 @@ document.querySelectorAll('.js-delete-link').forEach((link)=>{
         // now we've the id to delete from the cart
         const productId=link.dataset.productId;
         removeFromCart(productId);
+        updateCartQuantity();
 
         // now we want to update the page when item is deleted
 
