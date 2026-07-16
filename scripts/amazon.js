@@ -1,14 +1,11 @@
 // this takes out cart.js
 // importing the variable where we need 'em
 // we need to import all of our modules to the top of our file
-import {cart,addToCart} from '../data/cart.js'
+import {cart,addToCart,updateCartQuantity} from '../data/cart.js'
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
-// we have made an helper module and imported it into both pages
-// this updates the Cart at the top right everytime we add/delete items
 
-import { updateCartQuantity } from './utils/cart-quantity.js';
 
 
 
