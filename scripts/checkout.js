@@ -6,20 +6,9 @@
 import {cart,removeFromCart} from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
-
-function updateCartQuantity() {
-    let cartQuantity = 0;
-
-    cart.forEach((cartItem) => {
-        cartQuantity += cartItem.quantity;
-    });
-
-    const cartQuantityElement = document.querySelector('.js-cart-quantity-link');
-
-    if (cartQuantityElement) {
-        cartQuantityElement.innerHTML = `${cartQuantity} items`;
-    }
-}
+// we have made an helper module and imported it into both pages
+// this updates the Checkout at top of the page everytime we add/delete items
+import { updateCartQuantity } from './utils/cart-quantity.js';
 
 // to store result
 

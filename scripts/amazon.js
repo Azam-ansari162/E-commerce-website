@@ -5,6 +5,11 @@ import {cart,addToCart} from '../data/cart.js'
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
+// we have made an helper module and imported it into both pages
+// this updates the Cart at the top right everytime we add/delete items
+
+import { updateCartQuantity } from './utils/cart-quantity.js';
+
 
 
 
@@ -102,25 +107,6 @@ document.querySelector('.js-products-grid').innerHTML=productsHTML;
 
 
 
-function updateCartQuantity(){
-     // now ,making the cart quantity at the top-right interactive
-
-        // step1 calc the quantity (loop throught the cart and add the quantities)
-        
-    // calc the quantity
-        let cartQuantity=0;
-
-        cart.forEach((cartItem)=>{
-            cartQuantity+=cartItem.quantity;
-
-        })
-
-        // step2 put the quantity on the page
-        // putting the quantity on the page
-        document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
-
-
-}
 // using a var to keep track of product's timer message 'Added'
 let addedMessageTimeoutIds={};
 
