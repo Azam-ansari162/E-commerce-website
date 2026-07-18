@@ -3,7 +3,7 @@
 // generate the HTML
 // make it interactive
 
-import {cart,removeFromCart,updateCartQuantity,updateQuantity} from '../data/cart.js';
+import {cart,removeFromCart,updateCartQuantity,updateQuantity,updateDeliveryOption} from '../data/cart.js';
 import { products } from '../data/products.js';
 import formatCurrency from './utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
@@ -111,7 +111,7 @@ function deliveryOptionsHTML(matchingProduct,cartItem){
       const isChecked=String(deliveryOption.id)===String(cartItem.deliveryOptionId);
     html+=`
    
-                <div class="delivery-option">
+                <div class="delivery-option js-delivery-option" data-product-id="${matchingProduct.id}" data-delivery-option-id="${deliveryOption.id}">
                   <input type="radio" ${isChecked ? 'checked' : ''} value="${deliveryOption.id}"
                     class="delivery-option-input"
                     name="delivery-option-${matchingProduct.id}">
@@ -185,5 +185,19 @@ document.querySelectorAll('.js-save-link').forEach((link)=>{
     updateCartQuantity();
     container.classList.remove('is-editing-quantity');
   })
-})
+});
+
+// adding event listeners for all radio buttons so that it runs the code to updates the delievry Date 
+
+document.querySelectorAll('.js-delivery-option')
+  .forEach((element)=>{
+    element.addEventListener('click',()=>{
+      const {productId,deliveryOptionId}=element.dataset;
+      updateDeliveryOption(productId,deliveryOptionId);
+
+    })
+
+
+  })
+
 

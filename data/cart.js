@@ -144,3 +144,22 @@ export function updateQuantity(productId,newQuantity){
     }
     saveToStorage();
 }
+// updating deliveryOption so that when we click on the product it should modify the Delivery date too
+
+// we wanna know two things to update 
+
+// 1> product ,2> Delivery option
+
+export function updateDeliveryOption(productId,deliveryOptionId){
+    let matchingItem;
+    cart.forEach((cartItem)=>{
+        if(productId===cartItem.productId){
+            matchingItem=cartItem;
+
+        }
+        
+    });
+    matchingItem.deliveryOptionId=deliveryOptionId;
+    saveToStorage();
+
+}
