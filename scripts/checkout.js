@@ -23,7 +23,10 @@ const today=dayjs();
 const deliveryDate=today.add(7,'days');
 console.log(deliveryDate.format('dddd, MMMM D'));
 
-// to store result
+
+function renderOrderSummary(){
+
+  // to store result
 
 let cartSummaryHTML='';
 cart.forEach((cartItem)=>{
@@ -195,9 +198,14 @@ document.querySelectorAll('.js-delivery-option')
       const {productId,deliveryOptionId}=element.dataset;
       updateDeliveryOption(productId,deliveryOptionId);
 
+      // now the Delivery date will update auto without reloading the page
+      renderOrderSummary();
+
     })
 
 
-  })
+  });
+}
+renderOrderSummary();
 
 
