@@ -128,6 +128,7 @@ export function updateCartQuantity() {
   if (cartQuantityLinkElement) {
     cartQuantityLinkElement.innerHTML = `${cartQuantity} items`;
   }
+  return cartQuantity;
 }
 
 export function updateQuantity(productId,newQuantity){
