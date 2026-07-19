@@ -13,15 +13,16 @@ import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 // we can use it when we only want to export 1 thing
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {deliveryOptions,getDeliveryOption} from '../../data/deliveryOptions.js';
+import { renderPaymentSummary } from './paymentSummary.js';
 
-hello();
+// hello();
 
-// dayjs() returns todays date
-const today=dayjs();
+// // dayjs() returns todays date
+// const today=dayjs();
 
-// adding 7 days to todays date
-const deliveryDate=today.add(7,'days');
-console.log(deliveryDate.format('dddd, MMMM D'));
+// // adding 7 days to todays date
+// const deliveryDate=today.add(7,'days');
+// console.log(deliveryDate.format('dddd, MMMM D'));
 
 
 export function renderOrderSummary(){
@@ -136,6 +137,8 @@ document.querySelectorAll('.js-delete-link').forEach((link)=>{
         // now we've the id to delete from the cart
         const productId=link.dataset.productId;
         removeFromCart(productId);
+        // to immediately update the page after deleting an item from cart
+        renderPaymentSummary();
         updateCartQuantity();
 
         // now we want to update the page when item is deleted
@@ -185,6 +188,8 @@ document.querySelectorAll('.js-delivery-option')
     element.addEventListener('click',()=>{
       const {productId,deliveryOptionId}=element.dataset;
       updateDeliveryOption(productId,deliveryOptionId);
+      // after changing delivery option we wanna update the page immediately
+      renderPaymentSummary();
 
       // now the Delivery date will update auto without reloading the page
       renderOrderSummary();
