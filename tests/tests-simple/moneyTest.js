@@ -2,7 +2,7 @@
 
 // Automated Testing
 
-import {formatCurrency} from '../scripts/utils/money.js';
+import {formatCurrency} from '../../scripts/utils/money.js';
 
 console.log('test suite: formatCurrency');
 // the above line means this group of test is for format currency
