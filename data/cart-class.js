@@ -1,7 +1,9 @@
 class Cart{
     // adding property to a class
     cartItems=undefined;
-    localStorageKey=undefined;
+
+    // private property by inc # in front
+    #localStorageKey=undefined;
 
     // creating constructor
     // each time we create an object it will run the constructor
@@ -10,16 +12,16 @@ class Cart{
     constructor(localStorageKey){
 
         // 'this' points to the object that we generate
-        this.localStorageKey=localStorageKey;
-        this.loadFromStorage();
+        this.#localStorageKey=localStorageKey;
+        this.#loadFromStorage();
 
 
 
 
     }
 
-    loadFromStorage=function(){
-    this.cartItems=JSON.parse(localStorage.getItem(this.localStorageKey));
+    #loadFromStorage=function(){
+    this.cartItems=JSON.parse(localStorage.getItem(this.#localStorageKey));
 
 
     if(!this.cartItems){
@@ -41,7 +43,7 @@ class Cart{
     };
 
     saveToStorage(){
-    localStorage.setItem(this.localStorageKey,JSON.stringify(this.cartItems));
+    localStorage.setItem(this.#localStorageKey,JSON.stringify(this.cartItems));
     };
 
     addToCart(productId){
@@ -165,6 +167,8 @@ class Cart{
 
 const cart=new Cart('cart-oop');
 const businessCart=new Cart('cart-business');
+
+
 
 
 
