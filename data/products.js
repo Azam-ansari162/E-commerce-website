@@ -38,7 +38,38 @@ class Product{
     return `$${formatCurrency(this.priceCents)}`
 
   }
+  // for regular products we don't have extra info like size charts so return empty string
+  extraInfoHTML(){
+    return '';
+  }
 };
+
+// Clothing is a specific type of Product
+// using inheritance
+// clothing inheriting all the properties and methods of the Product Class
+
+class Clothing extends Product{
+  // adding properties and methods that are more specific to clothing
+  sizeChartLink;
+
+
+  // to set the value for sizeChartLink we have to use a constructor
+  constructor(productDetails){
+    // super() calls the constructor of the parent class
+    super(productDetails);
+    this.sizeChartLink=productDetails.sizeChartLink;
+
+  }
+
+  // products that are clothing have size chart underneath them
+
+  extraInfoHTML(){
+    // target="_blank" will open link in a new tab
+    return `
+    <a href="${this.sizeChartLink}" target="_blank">Size chart</a>`;
+  }
+}
+
 
 
 
@@ -702,6 +733,10 @@ export const products = [
     ]
   }
 ].map((productDetails)=>{
+  if(productDetails.type==='clothing'){
+    // if product type is clothing then convert it into a clothing class
+    return new Clothing(productDetails);
+  }
   // .map() creates a new array
   // and whatever we return from this function goes inside this new array
 
