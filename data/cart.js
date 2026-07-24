@@ -171,3 +171,22 @@ export function updateDeliveryOption(productId,deliveryOptionId){
     saveToStorage();
 
 }
+
+
+export function loadCart(func){
+  const xhr=new XMLHttpRequest();
+  xhr.open('GET','https://supersimplebackend.dev/cart');
+
+  xhr.addEventListener('load',()=>{
+    console.log(xhr.response);
+    
+
+
+    // after we load the response we will run amazon.js
+
+    func();
+  });
+
+  // .send() is async so it will just send the req but will not wait for a response
+  xhr.send();
+}
