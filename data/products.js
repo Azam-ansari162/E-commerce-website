@@ -14,6 +14,44 @@ export function getProduct(productId){
 
 }
 
+
+// const date=new Date();
+// console.log(date);
+// // toLocaleTimeString gives the current time
+// console.log(date.toLocaleTimeString());
+
+console.log(this);
+
+
+
+// const obj2={
+//   a: 2,
+
+//   // 'this' is undefined as obj2 has not been created yet
+//   b: this.a
+// };
+
+
+
+// function logThis(){
+//   // this is undefined when used inside a regular function
+//   console.log(this);
+// };
+// logThis();
+// // .call() runs this function except in this we can set the value for 'this'
+// logThis.call('hello');
+
+// // arrow function do not change the value of 'this'
+// // 'this' keeps the value that it had outside the arrow function
+
+// const obj3={
+//   method: ()=>{
+//     console.log(this);
+//   }
+// }
+// obj3.method();
+
+
 export class Product{
   id;
   image;
