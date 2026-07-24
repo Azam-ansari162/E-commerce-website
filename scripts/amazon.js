@@ -2,9 +2,14 @@
 // importing the variable where we need 'em
 // we need to import all of our modules to the top of our file
 import {cart,addToCart,updateCartQuantity} from '../data/cart.js'
-import { products } from '../data/products.js';
+import { products, loadProducts} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
+
+loadProducts(renderProductsGrid);
+
+
+function renderProductsGrid(){
 
 
 
@@ -173,7 +178,8 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
     })
 
 
-})
+});
+}
 
 
 
