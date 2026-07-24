@@ -1,11 +1,26 @@
 import { renderOrderSummary } from "../../scripts/checkout/orderSummary.js";
 import { loadFromStorage, cart } from "../../data/cart.js";
+import { loadProducts } from "../../data/products.js";
+
+
 
 describe('test suite: renderOrderSummary',()=>{
 
     const productId1="e43638ce-6aa0-4b85-b27f-e1d07eb678c6";
     const productId2='15b6fc6f-327a-4ec4-896f-486349e85a3d';
     // Hooks lets us run some code for each test
+    // beforeAll() will run before all of our tests
+
+    beforeAll((done)=>{
+        // now that we have added 'done' it will wait until we call done()
+        loadProducts(()=>{
+            // after done() it will go to the next step
+            // this will make sure the products load first
+            done();
+        });
+        
+
+    });
     // runs the function inside before each of our test
     beforeEach(()=>{
         // mocking localStorage setItem
