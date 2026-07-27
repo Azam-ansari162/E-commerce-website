@@ -137,10 +137,17 @@ export function loadProductsFetch(){
 
     console.log('load products');
 
+
+
+    // promises use catch to handle errors
+
+  }).catch(()=>{
+     console.log('unexpected error. Please try again later');
   });
 
   return promise;
 }
+loadProductsFetch();
 /*
 loadProductsFetch().then(()=>{
   console.log('next step');
@@ -148,7 +155,6 @@ loadProductsFetch().then(()=>{
 */
 export function loadProducts(func){
   const xhr=new XMLHttpRequest();
-  xhr.open('GET','https://supersimplebackend.dev/products');
 
   xhr.addEventListener('load',()=>{
     // converting it into js object
@@ -167,9 +173,18 @@ export function loadProducts(func){
     func();
   });
 
+  
+  // error handling
+  // we usually set a separate callback just for errors
+  xhr.addEventListener('error',()=>{
+    console.log('unexpected error. Please try again later');
+  });
+  xhr.open('GET','https://supersimplebackend.dev/products');
+
   // .send() is async so it will just send the req but will not wait for a response
   xhr.send();
 }
+// loadProducts();
 
 
 

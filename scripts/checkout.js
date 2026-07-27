@@ -13,30 +13,44 @@ import { loadCart } from "../data/cart.js";
 // async await
 // async makes a function return a promise
 async function loadPage(){
-    //console.log('load page');
+    // async await uses try catch to handle errors
+    try{
 
-    // now, loading the products from the backend
-    /*loadProductsFetch().then(()=>{
+        // manually creating an error
+        // throw 'error1';
+
+
+        //console.log('load page');
+
+        // now, loading the products from the backend
+        /*loadProductsFetch().then(()=>{
         //one way to wait it to finish is use .then(()=>{});
         // instead of using .then() use await
 
     });*/
 
-    // await only works inside async
-    await loadProductsFetch();
+        // await only works inside async
+        await loadProductsFetch();
 
 
 
-    // we want to wait for this promise to finish before going to the next line
-    // now we have loaded the cart
-    await new Promise((resolve)=>{
-    // once loadCart is finished it will run the func inside
-    // which will call resolve and move to 3rd step
+        // we want to wait for this promise to finish before going to the next line
+        // now we have loaded the cart
+        const value=await new Promise((resolve)=>{
+        // once loadCart is finished it will run the func inside
+        // which will call resolve and move to 3rd step
         loadCart(()=>{
-        resolve();
+            resolve('value3');
         });
 
     });
+        
+    } catch(error){
+        console.log('Unexpected error. Please try again later.');
+        
+    }
+
+    
 
     // now, we will render the page
     renderOrderSummary();
