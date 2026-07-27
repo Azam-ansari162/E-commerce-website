@@ -1,6 +1,6 @@
 import { renderOrderSummary } from "./checkout/orderSummary.js";
 import { renderPaymentSummary } from "./checkout/paymentSummary.js"
-import { loadProducts } from "../data/products.js";
+import { loadProducts, loadProductsFetch } from "../data/products.js";
 import { loadCart } from "../data/cart.js";
 // import '../data/cart-class.js';
 // import '../data/backend-practise.js';
@@ -8,11 +8,11 @@ import { loadCart } from "../data/cart.js";
 // Promise.all() helps us run multiple promises at the same time
 
 Promise.all([
-    new Promise((resolve)=>{
+    /*new Promise((resolve)=>{
     // 1st step is to load products
     // this is async code
     // when the products are finished loading, it will run the function inside
-        loadProducts(()=>{
+        loadProductsFetch(()=>{
         // after loading the products call resolve to move to the 2nd step
         // resolve makes it go to the next step
         resolve('value1');
@@ -22,8 +22,12 @@ Promise.all([
         })
     
 
-    }),
-    new Promise((resolve)=>{
+    })*/
+
+        // fetch makes our code look cleaner by returning a promise 
+        // we don't need to write extra code
+        loadProductsFetch()   ,
+        new Promise((resolve)=>{
         // once loadCart is finished it will run the func inside
         // which will call resolve and move to 3rd step
         loadCart(()=>{

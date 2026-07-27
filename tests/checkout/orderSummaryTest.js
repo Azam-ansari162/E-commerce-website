@@ -1,6 +1,6 @@
 import { renderOrderSummary } from "../../scripts/checkout/orderSummary.js";
 import { loadFromStorage, cart } from "../../data/cart.js";
-import { loadProducts } from "../../data/products.js";
+import { loadProducts, loadProductsFetch } from "../../data/products.js";
 
 
 
@@ -13,11 +13,20 @@ describe('test suite: renderOrderSummary',()=>{
 
     beforeAll((done)=>{
         // now that we have added 'done' it will wait until we call done()
-        loadProducts(()=>{
+        /*loadProducts(()=>{
             // after done() it will go to the next step
             // this will make sure the products load first
             done();
         });
+        */
+
+        loadProductsFetch().then(()=>{
+            // this will make sure the products load first
+
+            done();
+
+        });
+        
         
 
     });
