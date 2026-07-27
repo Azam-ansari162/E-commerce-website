@@ -7,41 +7,96 @@ import { loadCart } from "../data/cart.js";
 
 // Promise.all() helps us run multiple promises at the same time
 
-Promise.all([
-    /*new Promise((resolve)=>{
-    // 1st step is to load products
-    // this is async code
-    // when the products are finished loading, it will run the function inside
-        loadProductsFetch(()=>{
-        // after loading the products call resolve to move to the 2nd step
-        // resolve makes it go to the next step
-        resolve('value1');
 
-        // whatever is given to resolve is saved inside .then()
 
-        })
-    
 
-    })*/
+// async await
+// async makes a function return a promise
+async function loadPage(){
+    //console.log('load page');
 
-        // fetch makes our code look cleaner by returning a promise 
-        // we don't need to write extra code
-        loadProductsFetch()   ,
-        new Promise((resolve)=>{
-        // once loadCart is finished it will run the func inside
-        // which will call resolve and move to 3rd step
+    // now, loading the products from the backend
+    /*loadProductsFetch().then(()=>{
+        //one way to wait it to finish is use .then(()=>{});
+        // instead of using .then() use await
+
+    });*/
+
+    // await only works inside async
+    await loadProductsFetch();
+
+
+
+    // we want to wait for this promise to finish before going to the next line
+    // now we have loaded the cart
+    await new Promise((resolve)=>{
+    // once loadCart is finished it will run the func inside
+    // which will call resolve and move to 3rd step
         loadCart(()=>{
-            resolve();
+        resolve();
         });
 
-    })
+    });
 
-
-]).then(()=>{
+    // now, we will render the page
     renderOrderSummary();
     renderPaymentSummary();
 
-});
+
+
+
+    //return 'value2'; // gets converted to resolve('value2');
+    // the return value will be saved in a para in the next step
+
+}
+// coz async returns a promise 
+// we can add a next step to this promise
+loadPage()/*.then((value)=>{
+    console.log('next step');
+    console.log(value);
+
+})*/
+
+// Promise.all([
+//     /*new Promise((resolve)=>{
+//     // 1st step is to load products
+//     // this is async code
+//     // when the products are finished loading, it will run the function inside
+//         loadProductsFetch(()=>{
+//         // after loading the products call resolve to move to the 2nd step
+//         // resolve makes it go to the next step
+//         resolve('value1');
+
+//         // whatever is given to resolve is saved inside .then()
+
+//         })
+    
+
+//     })*/
+
+//         // fetch makes our code look cleaner by returning a promise 
+//         // we don't need to write extra code
+
+//         /*loadProductsFetch()   ,
+//         new Promise((resolve)=>{
+//         // once loadCart is finished it will run the func inside
+//         // which will call resolve and move to 3rd step
+//         loadCart(()=>{
+//             resolve();
+//         });
+        
+
+//     })*/
+
+
+// ]).then(()=>{
+//     renderOrderSummary();
+//     renderPaymentSummary();
+
+// });
+
+
+
 
 // Promise is a built-in class
 // similar to done()
