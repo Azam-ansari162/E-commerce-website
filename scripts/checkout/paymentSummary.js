@@ -2,6 +2,7 @@ import { cart,updateCartQuantity } from "../../data/cart.js";
 import { getProduct } from "../../data/products.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
 import {formatCurrency} from '../utils/money.js';
+import {addOrder} from '../../data/orders.js'
 
 
 // calc the porduct cose
@@ -68,23 +69,52 @@ export function renderPaymentSummary(){
           </button>
     `;
     document.querySelector('.js-payment-summary').innerHTML=paymentSummaryHTML;
-    document.querySelector('.js-place-order').addEventListener('click',()=>{
-      // when we click this button we gonna make a req 
-      // to the backend to create the prder
-      fetch('https://supersimplebackend.dev/orders',{
-        // POST = create smt, it lets us send data tot he backend
+    document.querySelector('.js-place-order').addEventListener('click',async()=>{
+      try{
+        // when we click this button we gonna make a req 
+      // to the backend to create the order
+      // since we use await we can save the response in a var
+      const response=await fetch('https://supersimplebackend.dev/orders',{
+        // POST = create smt, it lets us send data to the backend
         method:'POST',
         // headers gives the backend more info about our req
         headers:{
+          // this tells what type of data 
+          // we are sending in our req
+          // we are sending json i.e a js object
           'Content-Type':'application/json'
 
         },
+        // body contains the actual data that we are sending
         // we can't send an object directly. 
         // we need to convert it inot a json string
         body:JSON.stringify({
           cart: cart
         })
+
+        // after we send the req we need to wait for he response
+        // for this fetch returns a promise
+        // instead of using .then() lets use async await as its cleaner
       });
+
+      // to get the data that's attached to the response
+      // response.json() is also a promise
+      // so use await
+      const order=await response.json();
+      // console.log(order);
+
+      // after we create an order from the backend 
+      // we gonna add it to the array
+      // and save it in localStorage
+      addOrder(order);
+
+      }catch(error){
+        console.log('Unexpected error. Try again later.');
+        
+      }
+      
+
+
       // we need to send some data to the backend 
       // in order to create an order
 
@@ -99,6 +129,18 @@ export function renderPaymentSummary(){
 
       // PUT = update smt
       // DELETE = delete smt
+
+
+      /* .................................. */
+
+
+      // after we create an order 
+      // we should go to the orders page
+
+      // using window.location
+
+      window.location.href='orders.html';
+
 
 
     });
