@@ -88,5 +88,13 @@
         </div>
       </div>
     </div>
+    <script>
+      // window.location.href gets the url 
+      // at the top of the para
+      const url=new URL(window.location.href);
+      // searchParams helps get the url param
+      // in thsi case, we want orderId param
+      console.log(url.searchParams.get('orderId'));
+    </script>
   </body>
 </html>
