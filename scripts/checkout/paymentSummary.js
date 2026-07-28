@@ -63,11 +63,45 @@ export function renderPaymentSummary(){
             <div class="payment-summary-money">$${formatCurrency(totalCents)}</div>
           </div>
 
-          <button class="place-order-button button-primary">
+          <button class="place-order-button button-primary js-place-order">
             Place your order
           </button>
     `;
     document.querySelector('.js-payment-summary').innerHTML=paymentSummaryHTML;
+    document.querySelector('.js-place-order').addEventListener('click',()=>{
+      // when we click this button we gonna make a req 
+      // to the backend to create the prder
+      fetch('https://supersimplebackend.dev/orders',{
+        // POST = create smt, it lets us send data tot he backend
+        method:'POST',
+        // headers gives the backend more info about our req
+        headers:{
+          'Content-Type':'application/json'
+
+        },
+        // we can't send an object directly. 
+        // we need to convert it inot a json string
+        body:JSON.stringify({
+          cart: cart
+        })
+      });
+      // we need to send some data to the backend 
+      // in order to create an order
+
+      // in this case we gonna send our cart
+      // to send data in a req 
+      // we need to use a different type fo request
+
+      // there are 4 tupes of req
+      // GET = get smt from the backend
+      // POST = create smt, it lets us send data tot he backend
+
+
+      // PUT = update smt
+      // DELETE = delete smt
+
+
+    });
 }
 
 

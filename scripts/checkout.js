@@ -36,10 +36,12 @@ async function loadPage(){
 
         // we want to wait for this promise to finish before going to the next line
         // now we have loaded the cart
-        const value=await new Promise((resolve)=>{
+        const value=await new Promise((resolve,reject)=>{
+            // throw 'error2'; lets us create our own error 
         // once loadCart is finished it will run the func inside
         // which will call resolve and move to 3rd step
         loadCart(()=>{
+            // reject('error3'); creates an error in the future
             resolve('value3');
         });
 
