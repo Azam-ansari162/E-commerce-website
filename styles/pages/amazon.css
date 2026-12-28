@@ -88,6 +88,7 @@
 }
 
 .product-image {
+  /* overflow is an important concept in css */
   /* Images will overflow their container by default. To
     prevent this, we set max-width and max-height to 100%
     so they stay inside their container. */
