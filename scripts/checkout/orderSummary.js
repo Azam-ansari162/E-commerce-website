@@ -178,6 +178,7 @@ document.querySelectorAll('.js-save-link').forEach((link)=>{
     quantityLabel.innerHTML = newQuantity;
     updateCartQuantity();
     container.classList.remove('is-editing-quantity');
+    renderPaymentSummary();
   })
 });
 
